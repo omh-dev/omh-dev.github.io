@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roblox UI and models</title>
+<meta name="description" content="Game menus, HUDs, 3D models, icons and thumbnails for Roblox. Play with the farm, see real windows from my game and check the prices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omh-dev.github.io/">
+<meta property="og:title" content="oscar123_ | Roblox UI and models">
+<meta property="og:description" content="Menus, 3D models, icons and thumbnails. The first screen is a small farm game you can play.">
+<meta property="og:image" content="https://omh-dev.github.io/win/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="ui/i_paw.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="hero" id="top">
+  <img class="still" src="win/farm.webp" alt="" width="1425" height="900">
+  <canvas id="farm" aria-hidden="true"></canvas>
+  <nav class="bar" aria-label="Sections">
+    <a class="sign red px" href="#top">oscar123_</a>
+    <ul>
+      <li><a href="#windows"><img src="ui/i_stall.png" alt="" width="128" height="128">Menus</a></li>
+      <li><a href="#animals"><img src="ui/i_paw.png" alt="" width="128" height="128">Animals</a></li>
+      <li><a href="#props"><img src="ui/i_tools.png" alt="" width="128" height="128">Props</a></li>
+      <li><a href="#prices"><img src="ui/i_coin.png" alt="" width="128" height="128">Prices</a></li>
+      <li><a href="#contact"><img src="ui/i_letter.png" alt="" width="128" height="128">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="say">
+    <h1 class="white">Roblox menus, models and thumbnails</h1>
+    <p>This farm uses the real models from my game, Don't Drop the Cow! I can make the art for yours.</p>
+    <div class="row"><a class="btn sun" href="#windows">See my work</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+  <div class="play">
+    <div class="score">Tower <b id="count">4</b><br>Best <b id="best">0</b></div>
+    <button class="btn go" id="drop" type="button">Drop it!</button>
+    <span class="sr" id="status" role="status"></span>
+  </div>
+</header>
+
+<main>
+<section class="stall" id="windows"><div class="in">
+  <div class="board">
+    <h2>The same shop, before and after</h2>
+    <p>My first version was cream cards and grey buttons, and it could have belonged to any game. So I turned it into a market stall. Drag to compare.</p>
+    <div class="cmp" id="cmp">
+      <img src="win/before.webp" alt="Before: a plain cream shop panel with cards" width="1280" height="800">
+      <img class="new" src="win/after.webp" alt="After: a pixel-art market stall with a striped awning, price tags and wooden tabs" width="1280" height="800">
+      <span style="left:12px">Before</span><span style="right:12px">After</span><i></i>
+      <input id="cmp-range" type="range" min="0" max="100" value="50" aria-label="Show more of the before or the after picture">
+    </div>
+  </div>
+
+  <div class="board wins two">
+    <div>
+      <h2>Every window is an object</h2>
+      <div id="win-list">
+        <button class="opt" type="button" aria-pressed="true" data-v="workshop" data-text="A pegboard. Each upgrade hangs from it with its price tag, and the one you pick is explained on the note."><img src="ui/i_tools.png" alt="" width="32" height="32">Workshop</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="quests" data-text="A cork board. The daily gift, three quests and the weekly animal are pinned on it and fit without scrolling."><img src="ui/i_quests.png" alt="" width="32" height="32">Quests</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="rebirth" data-text="A theatre. What you lose is on the left and what you keep is on the right, so nobody presses the button by mistake."><img src="ui/i_balloon.png" alt="" width="32" height="32">Rebirth</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="album" data-text="A sticker album with rings. Animals you have not found yet show only their shadow."><img src="ui/i_album.png" alt="" width="32" height="32">Album</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="pass" data-text="An admission ticket. The season runs along it and your level is on the stub."><img src="ui/i_ticket.png" alt="" width="32" height="32">Pass</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="barn" data-text="A barn. Your animals live inside, and the frame colour shows which ones are special."><img src="ui/i_barn.png" alt="" width="32" height="32">Home</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="gifts" data-text="A sheet of lined paper held with tape. Codes on the left, invites on the right."><img src="ui/i_gift.png" alt="" width="32" height="32">Gifts</button>
+        <button class="opt" type="button" aria-pressed="false" data-v="letter" data-text="A letter waiting when you come back. It says what you earned while you were away."><img src="ui/i_letter.png" alt="" width="32" height="32">Welcome back</button>
+      </div>
+    </div>
+    <figure>
+      <img class="shot" id="win-img" src="win/workshop.webp" alt="Workshop window in Don't Drop the Cow!" width="995" height="590">
+      <figcaption aria-live="polite"><h3 id="win-name">Workshop</h3><p id="win-text">A pegboard. Each upgrade hangs from it with its price tag, and the one you pick is explained on the note.</p></figcaption>
+    </figure>
+  </div>
+  <div class="board phone">
+    <img src="win/phone.webp" alt="The Quests window filling a phone screen" width="569" height="263" loading="lazy">
+    <div><h3>And on a phone</h3><p>The same Quests window at phone size, with nothing cut off. All these pictures are captures from Roblox Studio, not mockups.</p></div>
+  </div>
+</div></section>
+
+<section class="sky" id="animals"><div class="in">
+  <h2 class="white">Eight animals, nine coats each</h2>
+  <div class="lab3">
+    <div class="stage"><img src="win/cow.webp" alt="Pixel cow model" width="394" height="309"><canvas tabindex="0" role="img" aria-label="3D animal. Drag it or use the arrow keys to turn it."></canvas></div>
+    <div class="panel">
+      <fieldset class="set"><legend>Animal</legend><div class="opts" data-pick="animal">
+        <button class="opt" type="button" data-v="vaca" aria-pressed="true">Cow</button><button class="opt" type="button" data-v="cerdo" aria-pressed="false">Pig</button><button class="opt" type="button" data-v="oveja" aria-pressed="false">Sheep</button><button class="opt" type="button" data-v="cabra" aria-pressed="false">Goat</button><button class="opt" type="button" data-v="caballo" aria-pressed="false">Horse</button><button class="opt" type="button" data-v="gallina" aria-pressed="false">Hen</button><button class="opt" type="button" data-v="pato" aria-pressed="false">Duck</button><button class="opt" type="button" data-v="conejo" aria-pressed="false">Rabbit</button></div></fieldset>
+      <fieldset class="set"><legend>Coat</legend><div class="opts" data-pick="coat">
+        <button class="opt" type="button" data-v="normal" aria-pressed="true"><i class="sw" style="--c:#f3eee4"></i>Plain</button><button class="opt" type="button" data-v="manchas" aria-pressed="false"><i class="sw" style="--c:#b98352"></i>Patches</button><button class="opt" type="button" data-v="rayas" aria-pressed="false"><i class="sw" style="--c:repeating-linear-gradient(90deg,#3c2f2a 0 4px,#efe6d6 4px 8px)"></i>Stripes</button><button class="opt" type="button" data-v="lunares" aria-pressed="false"><i class="sw" style="--c:radial-gradient(#3c2f2a 30%,#efe6d6 34%)"></i>Dots</button><button class="opt" type="button" data-v="calcetines" aria-pressed="false"><i class="sw" style="--c:linear-gradient(#efe6d6 60%,#3c2f2a 60%)"></i>Socks</button><button class="opt" type="button" data-v="dorado" aria-pressed="false"><i class="sw" style="--c:#f5b81f"></i>Gold</button><button class="opt" type="button" data-v="helado" aria-pressed="false"><i class="sw" style="--c:#8fdcf7"></i>Ice</button><button class="opt" type="button" data-v="arcoiris" aria-pressed="false"><i class="sw" style="--c:linear-gradient(90deg,#f25c5c,#f5c93c,#5ccf6a,#4b9df0,#b063e0)"></i>Rainbow</button><button class="opt" type="button" data-v="galaxia" aria-pressed="false"><i class="sw" style="--c:#5b2ba8"></i>Galaxy</button></div></fieldset>
+      <fieldset class="set"><legend>Mood</legend><div class="opts" data-pick="face">
+        <button class="opt" type="button" data-v="contento" aria-pressed="true">Happy</button><button class="opt" type="button" data-v="tranquilo" aria-pressed="false">Calm</button><button class="opt" type="button" data-v="asustado" aria-pressed="false">Scared</button><button class="opt" type="button" data-v="mareado" aria-pressed="false">Dizzy</button></div></fieldset>
+      <div class="opts"><button class="opt" type="button" data-wire aria-pressed="false">Show the mesh</button></div>
+      <dl class="facts"><div><dt>Triangles</dt><dd data-tri>1,146</dd></div><div><dt>Texture, shared by all 8</dt><dd>1024 px</dd></div></dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="peg" id="props"><div class="in">
+  <h2 class="white">Realistic props too</h2>
+  <p style="font-weight:700">Clay shows the shape, Mesh shows where the triangles go, and the two maps are the texture files themselves.</p>
+  <div class="lab3">
+    <div>
+      <div class="stage"><img src="p/farol.webp" alt="Red oil lantern model" width="218" height="420"><canvas tabindex="0" role="img" aria-label="3D prop. Drag it or use the arrow keys to turn it."></canvas><span class="wait small" data-wait hidden>Loading model</span></div>
+      <div class="opts" data-pick="look" role="group" aria-label="View" style="margin-top:14px">
+        <button class="opt" type="button" data-v="finished" aria-pressed="true">Finished</button><button class="opt" type="button" data-v="clay" aria-pressed="false">Clay</button><button class="opt" type="button" data-v="wire" aria-pressed="false">Mesh</button><button class="opt" type="button" data-v="color" aria-pressed="false">Colour map</button><button class="opt" type="button" data-v="normal" aria-pressed="false">Normal map</button></div>
+    </div>
+    <div class="panel">
+      <div class="pick" data-pick="prop" role="group" aria-label="Prop">
+        <button type="button" data-v="farol" data-glow="1" aria-pressed="true" data-studio="Imported and checked" data-text="Oil lantern with a wire cage, a wooden grip and paint worn off the edges."><img src="p/farol.webp" alt="" width="218" height="420"><b>Lantern</b></button>
+        <button type="button" data-v="lechera" aria-pressed="false" data-studio="Imported and checked" data-text="Dairy can in brushed steel with a painted band and riveted handles."><img src="p/lechera.webp" alt="" width="238" height="420"><b>Milk churn</b></button>
+        <button type="button" data-v="cencerro" aria-pressed="false" data-studio="Imported and checked" data-text="Brass bell on a stitched leather collar with a working-size buckle."><img src="p/cencerro.webp" alt="" width="223" height="420"><b>Cow bell</b></button>
+        <button type="button" data-v="cofre" data-glow="1" aria-pressed="false" data-studio="Imported and checked" data-text="Plank chest with iron straps, gold rivets and loose coins inside."><img src="p/cofre.webp" alt="" width="381" height="420"><b>Chest</b></button>
+        <button type="button" data-v="perro" data-glow="1" aria-pressed="false" data-studio="Imported and checked" data-text="Robot dog, posed. A walking version needs a rig, which is priced apart."><img src="p/perro.webp" alt="" width="262" height="420"><b>Robot dog</b></button>
+        <button type="button" data-v="aeropatin" data-glow="1" aria-pressed="false" data-studio="Imported and checked" data-text="Hoverboard with chipped paint, rubber grip and two lit engines."><img src="p/aeropatin.webp" alt="" width="420" height="225"><b>Hoverboard</b></button>
+      </div>
+      <div class="note"><h3 id="prop-name">Lantern</h3><p id="prop-text" style="margin-top:6px">Oil lantern with a wire cage, a wooden grip and paint worn off the edges.</p>
+        <dl class="facts" style="margin-top:14px"><div><dt>Triangles</dt><dd id="prop-tri">14,364</dd></div><div><dt>In Roblox Studio</dt><dd id="prop-studio" class="plain">Imported and checked</dd></div></dl>
+        <p class="small" style="margin-top:10px">One mesh, one material. Textures are 2048 px in the file you get and 1024 px on this page. Glowing parts come with a separate glow map.</p></div>
+    </div>
+  </div>
+  <figure class="instudio">
+    <img class="shot" src="win/studio.webp" alt="Hoverboard, lantern, cow bell, chest, robot dog and milk churn next to a Roblox character in Studio" width="1264" height="420" loading="lazy">
+    <figcaption class="note" style="margin:0"><h3>Inside Roblox Studio</h3><p>All six props after importing them, with a standard character for scale.</p></figcaption>
+  </figure>
+</div></section>
+
+<section class="show" id="art"><div class="in">
+  <h2 class="white">Thumbnails</h2>
+  <p>Built in 3D with the game's own animals, then lettered by size so they still read when Roblox shows them small. The last one is from my other game.</p>
+  <div class="art">
+    <img src="art/run.webp" alt="Player running from a falling tower of animals, with the word Run" width="1280" height="720" loading="lazy">
+    <img src="art/dragon.webp" alt="Player tiptoeing past a sleeping purple dragon" width="1280" height="720" loading="lazy">
+    <img src="art/cow.webp" alt="Two players carrying a giant cow on a plank" width="1280" height="720" loading="lazy">
+    <img src="art/galaxy.webp" alt="Player with a hen next to a giant galaxy cow" width="1280" height="720" loading="lazy">
+    <img src="art/whale.webp" alt="Player holding up a legendary whale under the sea" width="1280" height="720" loading="lazy">
+    <img src="art/nooo.webp" alt="Farmer watching the whole tower fall" width="1280" height="720" loading="lazy">
+    <img src="art/dress.webp" alt="Three towers of animals in hats on a podium" width="1280" height="720" loading="lazy">
+    <img src="art/toy.webp" alt="Glossy toy characters on a purple burst, with the word Rebirth" width="1280" height="720" loading="lazy">
+  </div>
+</div></section>
+
+<section class="sheet" id="prices"><div class="in">
+  <h2>Prices</h2>
+  <p>In US dollars. You approve the design before I build it. A bigger or unusual job gets its own quote.</p>
+  <dl class="list">
+    <div><dt>One window</dt><dd>A shop, settings or any other window, for PC and mobile, with its animations. 2 rounds of changes. About 4 days.</dd><dd class="tag">$50</dd></div>
+    <div><dt>Core set</dt><dd>HUD, 3 windows and up to 8 icons, connected to the systems you already have. 2 rounds of changes per window. About 10 days.</dd><dd class="tag">$150</dd></div>
+    <div><dt>Full game</dt><dd>HUD, up to 8 windows and up to 20 icons in a style of their own, for PC, mobile and gamepad. 3 rounds of changes per window. About 4 weeks.</dd><dd class="tag">$400</dd></div>
+    <div><dt>3D prop</dt><dd>From $40, with textures. A character or pet without a rig starts at $80.</dd><dd class="tag">$40+</dd></div>
+    <div><dt>8 icons</dt><dd>One matching set, with transparent backgrounds.</dd><dd class="tag">$40</dd></div>
+    <div><dt>Thumbnail or game icon</dt><dd>Three of them cost $75.</dd><dd class="tag">$30</dd></div>
+  </dl>
+  <div class="faq">
+    <div><h3>How an order works</h3><p>Send your idea and I reply with a price and a date. You pay half to start and the rest before the final files. The days count from when you approve the design.</p></div>
+    <div><h3>What you receive</h3><p>UI as an .rbxm file with setup notes. Models as GLB with their textures. 7 days of bug fixes after delivery.</p></div>
+    <div><h3>What is not included</h3><p>Data saving, game economy, new gameplay systems and Robux spent on uploads.</p></div>
+    <div><h3>Do I use AI?</h3><p>Yes, AI tools help me with parts of the art and code. I direct, check and test the work. If your project does not allow AI, tell me first.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="end" id="contact"><div class="in">
+  <div class="env">
+    <h2>Write to me</h2>
+    <p>Send a screenshot or a link to your game and what you want to change. Discord is quickest.</p>
+    <div class="ways">
+      <div>Discord<strong id="c-discord">oscar123_</strong><button class="btn go" type="button" data-copy="oscar123_" data-from="#c-discord">Copy name</button></div>
+      <div>Email<strong id="c-mail"><a href="mailto:Oscarmarco2008@gmail.com">Oscarmarco2008@gmail.com</a></strong><button class="btn blue" type="button" data-copy="Oscarmarco2008@gmail.com" data-from="#c-mail">Copy email</button></div>
+    </div>
+  </div>
+  <p class="legal">You can play the game on Roblox: <a href="https://www.roblox.com/games/83235089157766">Don't Drop the Cow!</a><br>Independent developer. Not affiliated with or endorsed by Roblox Corporation.</p>
+</div></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
